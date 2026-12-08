@@ -122,6 +122,7 @@ def _pwsh_entrypoint_impl(ctx):
         inputs = inputs,
         tools = depset([ctx.file._maker], transitive = [pwsh_toolchain.all_files]),
         outputs = [output],
+        toolchain = None,
     )
 
     return [DefaultInfo(
