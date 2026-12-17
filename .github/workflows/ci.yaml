@@ -46,6 +46,9 @@ jobs:
       - name: Test (Unix)
         run: bazel ${BAZEL_STARTUP_FLAGS[@]} test //...
         if: startswith(runner.os, 'Windows') != true
+      - name: Build with auto exec groups (Unix)
+        run: bazel ${BAZEL_STARTUP_FLAGS[@]} build --incompatible_auto_exec_groups //powershell/...
+        if: startswith(runner.os, 'Windows') != true
       - name: Test (Windows)
         run: bazel $env:BAZEL_STARTUP_FLAGS test //...
         if: startswith(runner.os, 'Windows')
